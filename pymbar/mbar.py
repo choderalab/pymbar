@@ -415,8 +415,8 @@ class MBAR:
             self.u_kn, self.N_k, self.f_k, self.states_with_samples, solver_protocol
         )
 
-        if n_bootstraps > 0:
-            self.n_bootstraps = n_bootstraps
+        self.n_bootstraps = n_bootstraps
+        if n_bootstraps is not None and n_bootstraps > 0:
             maxfrac = int(max((1, 0.1 * self.n_bootstraps)))
 
             self.f_k_boots = np.zeros([self.n_bootstraps, self.K])
@@ -448,7 +448,7 @@ class MBAR:
                 if verbose:
                     if b % maxfrac == 0:
                         logger.info(f"Calculated {b+1:d}/{self.n_bootstraps:d} bootstrap samples")
-        elif n_bootstraps < 0:
+        elif n_bootstraps is not None and n_bootstraps < 0:
             logger.warning("n_bootstraps must be an integer >= 0")
 
         # bootstrapped weight matrices not generated here, but when expectations are needed
@@ -691,7 +691,7 @@ class MBAR:
         result_vals["Delta_f"] = Deltaf_ij
 
         if uncertainty_method == "bootstrap" and (
-            self.n_bootstraps <= 0 or self.n_bootstraps is None
+            self.n_bootstraps is None or self.n_bootstraps <= 0
         ):
             raise ParameterError(
                 "Cannot request bootstrap sampling of free energy differences without any bootstraps."
@@ -1202,7 +1202,7 @@ class MBAR:
         """
 
         if uncertainty_method == "bootstrap" and (
-            self.n_bootstraps <= 0 or self.n_bootstraps is None
+            self.n_bootstraps is None or self.n_bootstraps <= 0
         ):
             raise ParameterError(
                 "Cannot request bootstrap sampling of expectations without any bootstraps."
