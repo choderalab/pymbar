@@ -576,3 +576,19 @@ def test_mbar_numba_solver_matches_default(fixed_harmonic_sample):
         atol=1e-7,
         err_msg="Numba solver Delta_f does not match default solver",
     )
+
+
+@pytest.mark.parametrize("n_bootstraps", [0, None, -1])
+def test_mbar_bootstrap_without_bootstraps_raises_parameter_error(n_bootstraps):
+    """Requesting bootstrap uncertainty without bootstraps raises ParameterError."""
+    u_kn = np.array([[0.0, 1.0], [1.0, 0.0]])
+    n_k = np.array([1, 1])
+
+    mbar = MBAR(u_kn, n_k, n_bootstraps=n_bootstraps)
+    assert mbar.n_bootstraps == n_bootstraps
+
+    with pytest.raises(ParameterError, match="without any bootstraps"):
+        mbar.compute_free_energy_differences(uncertainty_method="bootstrap")
+
+    with pytest.raises(ParameterError, match="without any bootstraps"):
+        mbar.compute_expectations(np.array([0.0, 1.0]), uncertainty_method="bootstrap")
