@@ -311,6 +311,12 @@ def logsumexp(a, axis=None, b=None, use_numexpr=True):
 
     a = np.asarray(a)
 
+    if b is not None:
+        b = np.asarray(b)
+        # Zero-weight terms must not determine the shift or contribute 0 * inf.
+        if np.any(b == 0):
+            a = np.where(b == 0, -np.inf, a)
+
     a_max = np.amax(a, axis=axis, keepdims=True)
 
     if a_max.ndim > 0:
@@ -319,7 +325,6 @@ def logsumexp(a, axis=None, b=None, use_numexpr=True):
         a_max = 0
 
     if b is not None:
-        b = np.asarray(b)
         if use_numexpr:
             out = np.log(numexpr.evaluate("b * exp(a - a_max)").sum(axis))
         else:
