@@ -40,6 +40,15 @@ def test_logsumexp_b():
         assert_almost_equal(ans_ne, ans_scipy)
 
 
+@pytest.mark.parametrize("use_numexpr", [True, False])
+def test_logsumexp_zero_weight(use_numexpr):
+    a = np.array([[1000.0, 1.0, 2.0], [np.inf, 3.0, 4.0]])
+    b = np.array([0.0, 1.0, 2.0])
+    expected = logsumexp(a[:, 1:], b=b[1:], axis=1)
+    actual = pymbar.utils.logsumexp(a, b=b, axis=1, use_numexpr=use_numexpr)
+    assert_almost_equal(actual, expected)
+
+
 def test_logsum():
     u = np.random.normal(size=(200))
     y1 = pymbar.utils.logsumexp(u)
