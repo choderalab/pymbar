@@ -176,3 +176,14 @@ def test_correlationFunctionMultiple():
     assert corr_norm[0] == 1.0
     assert corr_norm_trun[0] == 1.0
     assert len(corr_trun) == len(corr_norm_trun)
+
+
+def test_pooled_correlation_lags():
+    corr = timeseries.normalized_fluctuation_correlation_function_multiple
+    x = np.array([-1.0, 1.0, -1.0, 1.0])
+    y = np.array([-3.0, -3.0, 3.0, 3.0])
+    for samples in ([x, y], [y, x]):
+        np.testing.assert_allclose(corr(samples, truncate=True), [1.0, 0.2])
+        np.testing.assert_allclose(corr(samples, N_max=1), [1.0, 0.2])
+        np.testing.assert_allclose(corr(samples, N_max=0), [1.0])
+        np.testing.assert_allclose(corr(samples, norm=False), [5.0, 1.0, -4.0, -5.0])
