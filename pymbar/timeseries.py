@@ -593,7 +593,7 @@ def normalized_fluctuation_correlation_function_multiple(
     N = np.sum(N_k)
 
     # Set maximum time to compute correlation functon for.
-    if (not N_max) or (N_max > max(N_k) - 1):
+    if N_max is None or N_max > max(N_k) - 1:
         N_max = max(N_k) - 1
 
     # Compute means.
@@ -627,8 +627,6 @@ def normalized_fluctuation_correlation_function_multiple(
     # increasing values of t.  Stop accumulating if the correlation function goes negative, since
     # this is unlikely to occur unless the correlation function has decayed to the point where it
     # is dominated by noise and indistinguishable from zero.
-    t = 0
-    negative = False
     for t in range(0, N_max + 1):
         # compute unnormalized correlation function
         numerator = 0.0
@@ -638,24 +636,21 @@ def normalized_fluctuation_correlation_function_multiple(
                 continue  # skip this trajectory if t is longer than the timeseries
             numerator += np.sum(dA_kn[k][0 : (N_k[k] - t)] * dB_kn[k][t : N_k[k]])
             denominator += float(N_k[k] - t)
-            if truncate and numerator < 0:
-                negative = True
         C = numerator / denominator
 
         # compute normalized fluctuation correlation function at time t
         C /= sigma2_AB
 
-        # Store correlation function.
+        # Check the pooled correlation only after all trajectories contribute.
+        if truncate and C < 0:
+            C_n = C_n[:t]
+            break
         C_n[t] = C
 
-        if negative:
-            break
-
-    # Return the computed fluctuation correlation function.
     if norm:
-        return C_n[:t]
+        return C_n
     else:
-        return C_n[:t] * sigma2_AB + mu_A * mu_B
+        return C_n * sigma2_AB + mu_A * mu_B
 
 
 # =============================================================================================
