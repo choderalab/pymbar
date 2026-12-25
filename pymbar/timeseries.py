@@ -726,6 +726,8 @@ def subsample_correlated_data(A_t, g=None, fast=False, conservative=False, verbo
     T = A_t.size
 
     # Compute the statistical inefficiency for the timeseries.
+    if g is not None and g < 0:
+        raise ParameterError("Statistical inefficiency must not be negative.")
     if not g:
         if verbose:
             logger.info("Computing statistical inefficiency...")
