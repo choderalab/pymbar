@@ -460,7 +460,7 @@ def normalized_fluctuation_correlation_function(A_n, B_n=None, N_max=None, norm=
     N = A_n.size
 
     # Set maximum time to compute correlation function for.
-    if (not N_max) or (N_max > N - 1):
+    if (N_max is None) or (N_max > N - 1):
         N_max = N - 1
 
     # Be sure A_n and B_n have the same dimensions.
