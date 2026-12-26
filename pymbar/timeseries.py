@@ -153,8 +153,8 @@ def statistical_inefficiency(A_n, B_n=None, fast=False, mintime=3, fft=False):
     g = 1.0
 
     # Compute mean of each timeseries.
-    mu_A = A_n.mean()
-    mu_B = B_n.mean()
+    mu_A = A_n.mean(dtype=np.float64)
+    mu_B = B_n.mean(dtype=np.float64)
 
     # Make temporary copies of fluctuation from mean.
     dA_n = A_n.astype(np.float64) - mu_A
@@ -471,8 +471,8 @@ def normalized_fluctuation_correlation_function(A_n, B_n=None, N_max=None, norm=
     g = 1.0
 
     # Compute means and variance.
-    mu_A = A_n.mean()
-    mu_B = B_n.mean()
+    mu_A = A_n.mean(dtype=np.float64)
+    mu_B = B_n.mean(dtype=np.float64)
 
     # Make temporary copies at high precision with means subtracted off.
     dA_n = A_n.astype(np.float64) - mu_A
