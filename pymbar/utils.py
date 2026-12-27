@@ -363,7 +363,7 @@ def check_w_normalized(W, N_k, tolerance=1.0e-4):
     N, K = W.shape
 
     column_sums = np.sum(W, axis=0)
-    badcolumns = np.abs(column_sums - 1) > tolerance
+    badcolumns = ~np.isfinite(column_sums) | (np.abs(column_sums - 1) > tolerance)
     if np.any(badcolumns):
         which_badcolumns = np.arange(K)[badcolumns]
         firstbad = which_badcolumns[0]
@@ -377,7 +377,7 @@ def check_w_normalized(W, N_k, tolerance=1.0e-4):
         )
 
     row_sums = np.sum(W * N_k, axis=1)
-    badrows = np.abs(row_sums - 1) > tolerance
+    badrows = ~np.isfinite(row_sums) | (np.abs(row_sums - 1) > tolerance)
     if np.any(badrows):
         which_badrows = np.arange(N)[badrows]
         firstbad = which_badrows[0]
