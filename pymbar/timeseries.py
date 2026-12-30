@@ -827,8 +827,8 @@ def detect_equilibration(A_t, fast=True, nskip=1):
         try:
             g_t[t] = statistical_inefficiency(A_t[t:T], fast=fast)
         except ParameterError:  # Fix for issue https://github.com/choderalab/pymbar/issues/122
-            g_t[t] = T - t + 1
-        Neff_t[t] = (T - t + 1) / g_t[t]
+            g_t[t] = T - t
+        Neff_t[t] = (T - t) / g_t[t]
     Neff_max = Neff_t.max()
     t = Neff_t.argmax()
     g = g_t[t]
@@ -947,7 +947,7 @@ def detect_equilibration_binary_search(A_t, bs_nodes=10):
         for k, t in enumerate(time_grid):
             if t < T - 1:
                 g_t[k] = statistical_inefficiency_fft(A_t[t:])
-                Neff_t[k] = (T - t + 1) / g_t[k]
+                Neff_t[k] = (T - t) / g_t[k]
 
         Neff_max = Neff_t.max()
         k = Neff_t.argmax()
